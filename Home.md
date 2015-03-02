@@ -50,6 +50,8 @@ This is the default config file:
 internal com.polarbirds.screencapture.plugin.bundled.FileSaver
 ```
 
+You can read more about internal plugins [[here|Internal Plugins]].
+
 
 ## Downloads
 For using it, you only need _ScreenCapture.jar_
