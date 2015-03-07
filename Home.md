@@ -18,6 +18,8 @@ Double click on it, or from the command line: <code>java -jar ScreenCapture.jar<
 
 
 ## Plugins
+**Note:** Plugin loading has changed after version <code>1.0.1</code>.
+
 Where you run the program determines the location of your _config.txt_ file. 
 If you delete it, it will be remade the next time you run the program.
 The syntax is as follows:  
