@@ -32,7 +32,8 @@ _Example configuration file:_
             "user" : "myusername",
             "privateKey" : "C:\\.ssh\\id_rsa",
             "httpServer" : "http://server.com/img/"
-        },
+        }
+    },
     {
         "path": "~/.ScreenCapture/plugins/FileSaver.jar",
         "configuration": {}
