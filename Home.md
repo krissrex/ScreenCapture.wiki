@@ -4,7 +4,7 @@
 
 ## Compatability 
 Java 1.7 and 1.8. 
-We could support java 1.6 but you should rather upgrade your java :toilet: 
+We could support java 1.6 but you should rather upgrade your Java. :toilet: 
 
 
 ## Usage
@@ -18,43 +18,30 @@ Double click on it, or from the command line: <code>java -jar ScreenCapture.jar<
 
 
 ## Plugins
-**Note:** Plugin loading has changed after version <code>1.0.1</code>.
+ScreenCapture has support for plugins, which can do several useful actions to your captured image. You specify which plugins to load in ScreenCapture's configuration file. The default location for the configuration file is `~/.ScreenCapture/config.txt`, but you may specify another path using the `-c` or `--config` flag. If the file doesn't exist, the program will create a default configurationfile. The configuration file should be YAML-formatted. Please note that JSON is valid YAML, and may be used in your config file. <bold>YAML doesn't support indenting by tabs. You must use spaces for indenting!</bold>
 
-Where you run the program determines the location of your _config.txt_ file. 
-If you delete it, it will be remade the next time you run the program.
-The syntax is as follows:  
+_Example configuration file:_
+<blockquote>
+[
+    {
+        "path": "~/.ScreenCapture/plugins/Uploader.jar",
+        "configuration": {
+            "directory" : "/web/img/",
+            "server" : "login.server.com",
+            "port" : "22",
+            "user" : "myusername",
+            "privateKey" : "C:\\.ssh\\id_rsa",
+            "httpServer" : "http://server.com/img/"
+        },
+    {
+        "path": "~/.ScreenCapture/plugins/FileSaver.jar",
+        "configuration": {}
+    }
+]
+</blockquote>
 
-```
-# Comments start with a hashtag '#' as the first character on a new line.
-url://path.jar com.package.Class
-internal com.package.Class
-```
-
-If a plugin comes along with the ScreenCapture program, it uses _internal_ instead of a url.  
-To link to a local file, you use the <code>file://</code> scheme.  
-This is the default config file:  
-
-```
-# ScreenCapture configuration file.
-# Consult https://github.com/krissrex/ScreenCapture-Plugins/wiki for help.
-#
-# Hashtags '#' mark a comment. 
-# Paths with spaces must use %20 instead of space.
-# Internal plugins that are bundled with this project do not use the URL format, but start with the word internal.
-# The plugin format is as follows:
-# URL package.MainClass
-# Here are some examples:# file://C:/Path%20With%20Spaces/SamplePlugin.jar com.sample.plugin.package.PluginMain
-# http://www.somedomain.com/SamplePlugin.jar com.sample.plugin.package.PluginMain
-
-# The order of the plugins matter, as they are executed from top to bottom.
-
-# Default file saving plugin
-internal com.polarbirds.screencapture.plugin.bundled.FileSaver
-```
-
-You can read more about internal plugins [[here|Internal Plugins]].
-
+Each plugin-entry must specify the _path_ and _configuration_ for your plugin. The _path_ is simply where the plugin-jar is located, this should be either a URL-formatted string or a string containing the filesystem-path. Tildes in your path will be expanded to your user's homedirectory. The _configuration_ variable holds configuration values used by the plugin. Most often, each plugin will have special requirements for what this variable should hold.
 
 ## Downloads
-For using it, you only need _ScreenCapture.jar_
+For using ScreenCapture, you only need _ScreenCapture.jar_.
 If you want to develop plugins, you can download the _Plugin.jar_ and its source.
