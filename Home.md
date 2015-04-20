@@ -21,7 +21,7 @@ Double click on it, or from the command line: <code>java -jar ScreenCapture.jar<
 ScreenCapture has support for plugins, which can do several useful actions to your captured image. You specify which plugins to load in ScreenCapture's configuration file. The default location for the configuration file is `~/.ScreenCapture/config.txt`, but you may specify another path using the `-c` or `--config` flag. If the file doesn't exist, the program will create a default configurationfile. The configuration file should be YAML-formatted. Please note that JSON is valid YAML, and may be used in your config file. <bold>YAML doesn't support indenting by tabs. You must use spaces for indenting!</bold>
 
 _Example configuration file:_
-<code>
+<pre>
 [
     {
         "path": "~/.ScreenCapture/plugins/Uploader.jar",
@@ -38,7 +38,7 @@ _Example configuration file:_
         "configuration": {}
     }
 ]
-</code>
+</pre>
 
 Each plugin-entry must specify the _path_ and _configuration_ for your plugin. The _path_ is simply where the plugin-jar is located, this should be either a URL-formatted string or a string containing the filesystem-path. Tildes in your path will be expanded to your user's homedirectory. The _configuration_ variable holds configuration values used by the plugin. Most often, each plugin will have special requirements for what this variable should hold.
 
