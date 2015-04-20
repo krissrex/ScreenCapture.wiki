@@ -4,7 +4,7 @@
 
 ## Compatability 
 Java 1.7 and 1.8. 
-We could support java 1.6 but you should rather upgrade your Java. :toilet: 
+We could support Java 1.6, but you should rather upgrade your Java. :toilet: 
 
 
 ## Usage
